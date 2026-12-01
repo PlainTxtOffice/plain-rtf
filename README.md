@@ -8,11 +8,12 @@
 <h1 align="center">Plain RTF</h1>
 
 <p align="center">
-  A lightweight editor for formatted notes, saved as plain text you can still
-  read in any editor.
+  An editor for formatted notes, saved as plain text you can still read in any
+  editor.
 </p>
 
 <p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Proprietary-blue" alt="License: Proprietary"></a>
   <a href="https://github.com/PlainTxtOffice/plain-rtf/releases/latest"><img src="https://img.shields.io/github/v/release/PlainTxtOffice/plain-rtf?label=release" alt="Latest release"></a>
   <a href="#download"><img src="https://img.shields.io/badge/platform-Windows-informational" alt="Platform: Windows"></a>
 </p>
@@ -29,14 +30,8 @@
 
 ## About
 
-Plain RTF is a Windows app for quick notes with text formatting and embedded
-images. Notes are saved wherever you choose, in a documented plain-text
-format.
-
-**Development status:** Since 2026-12-01, Plain RTF is developed as a desktop
-app. The Android app and the iOS app were withdrawn from Google Play and the
-App Store on 2026-12-01. They stay usable where they are already installed and
-get no further updates.
+Plain RTF is for quick notes with text formatting and embedded images. Notes
+are saved wherever you choose, in a documented plain-text format.
 
 Documents use the app's own UTF-8 **Plain Text RTF** format, identified by
 `PTRTF/1`. They normally have an `.rtf` extension, but they are **not Microsoft
