@@ -2,10 +2,10 @@
 <!-- Authoring guidance: dev-docs/specs/README_SPEC.instructions.md -->
 <!-- rumdl-disable MD033 MD041 -->
 <p align="center">
-  <img src="assets/icons/icon-github-readme.svg" alt="Plain RTF icon showing a diamond inside a blue speech bubble" width="96">
+  <img src="assets/icons/icon-github-readme.svg" alt="PlainRTF icon showing a diamond inside a blue speech bubble" width="96">
 </p>
 
-<h1 align="center">Plain RTF</h1>
+<h1 align="center">PlainRTF</h1>
 
 <p align="center">
   An editor for formatted notes, saved as plain text you can still read in any
@@ -30,7 +30,7 @@
 
 ## About
 
-Plain RTF is for quick notes with text formatting and embedded images. Notes
+PlainRTF is for quick notes with text formatting and embedded images. Notes
 are saved wherever you choose, in a documented plain-text format.
 
 Documents use the app's own UTF-8 **Plain Text RTF** format, identified by
@@ -62,8 +62,8 @@ Click a screenshot to view it full size.
     <th>iOS</th>
   </tr>
   <tr>
-    <td valign="top"><a href="docs/images/plain-rtf-screenshot.jpg"><img src="docs/images/plain-rtf-screenshot.jpg" alt="Plain RTF on Windows displaying formatted text, a list, and an embedded image" width="400"></a></td>
-    <td valign="top"><a href="platform/ios/assets/screenshots/01-editor.png"><img src="platform/ios/assets/screenshots/01-editor.png" alt="Plain RTF on iPhone showing a garden plan note with headings, a picture, colored list items, and a numbered list" width="280"></a></td>
+    <td valign="top"><a href="docs/images/plain-rtf-screenshot.jpg"><img src="docs/images/plain-rtf-screenshot.jpg" alt="PlainRTF on Windows displaying formatted text, a list, and an embedded image" width="400"></a></td>
+    <td valign="top"><a href="platform/ios/assets/screenshots/01-editor.png"><img src="platform/ios/assets/screenshots/01-editor.png" alt="PlainRTF on iPhone showing a garden plan note with headings, a picture, colored list items, and a numbered list" width="280"></a></td>
   </tr>
 </table>
 <!-- rumdl-enable MD033 -->
@@ -94,5 +94,5 @@ version 0.1.0 has no feedback command in the app.
 
 ## License
 
-Plain RTF is proprietary software. Copyright (c) 2026 Plain Text Office LLC.
+PlainRTF is proprietary software. Copyright (c) 2026 Plain Text Office LLC.
 All rights reserved. See [LICENSE](LICENSE) for terms and permission requests.

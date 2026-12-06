@@ -7,7 +7,7 @@ product_version: "0.1.0"
 
 # Plain Text RTF Specification
 
-This document describes the Plain Text RTF format implemented by Plain RTF
+This document describes the Plain Text RTF format implemented by PlainRTF
 0.1.0. It defines the current file syntax, reader behavior, and serialization
 rules for implementers and people editing documents as text. The document
 revision above is independent of the format identifier `PTRTF/1`.

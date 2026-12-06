@@ -1,6 +1,6 @@
 ---
 last_updated: 2026-12-06
-version: 7.0.3
+version: 7.0.4
 product_versions:
   windows: "0.2.0"
   ios: "1.1.0"
@@ -12,7 +12,7 @@ generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 
 ## Overview
 
-Plain RTF is an editor for people writing quick rich-text notes on Windows.
+PlainRTF is an editor for people writing quick rich-text notes on Windows.
 It supports text formatting, lists, simple tables, and embedded images through
 a graphical interface. It is a desktop program, named **PlainRTF** in its
 window from version 0.2.0 (**RTF Editor** in 0.1.0), which can also be
@@ -97,7 +97,7 @@ close operation.
 
 ## Getting Around
 
-Plain RTF holds one document at a time. Click in the main text area to
+PlainRTF holds one document at a time. Click in the main text area to
 place the insertion cursor, type, or select text. Text wraps at word boundaries;
 scroll to move through a longer document.
 <!-- Verified from: platform/windows/plain_rtf/gui/views/root_window.py [_build_editor, _load_document] -->
