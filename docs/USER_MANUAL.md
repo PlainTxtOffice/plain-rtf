@@ -1,6 +1,6 @@
 ---
 last_updated: 2026-12-06
-version: 7.0.2
+version: 7.0.3
 product_versions:
   windows: "0.2.0"
   ios: "1.1.0"
@@ -20,9 +20,8 @@ started from a terminal. This manual covers
 installation and everyday use.
 <!-- Verified from: platform/windows/pyproject.toml [project]; platform/windows/plain_rtf/gui/menus/help.py [ABOUT_TEXT]; platform/windows/plain_rtf/main.py [main] -->
 
-The iOS app was withdrawn from the App Store on 2026-12-01 and is no longer
-covered by this manual. The Android app returned to Google Play on 2026-12-05;
-this manual does not cover it yet, and its Help screen describes it.
+The Android app returned to Google Play on 2026-12-05 and the iPhone app to
+the App Store on 2026-12-06. This manual does not cover them yet.
 <!-- Verified from: README.md [About] -->
 
 Platform difference: from version 1.1.0, the Android app aligns paragraphs

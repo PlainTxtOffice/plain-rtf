@@ -46,12 +46,9 @@ full syntax.
 - Embedded PNG and JPEG images. Paste an image, insert one with a command, or
   drag one in. On iPhone and Android, insert one from the photo library; its
   location is removed.
-- Paragraph alignment: left, center, right, or justified on iPhone; left,
-  center, or right on Android, which keeps a justified paragraph's setting but
-  shows it left-aligned.
-- On iPhone and Android, opening a Microsoft RTF file, such as one from Word
-  or TextEdit, converts it into a new unsaved note and leaves the original
-  unchanged.
+- Paragraph alignment on iPhone: left, center, right, or justified.
+- On iPhone, opening a Microsoft RTF file, such as one from Word or TextEdit,
+  converts it into a new unsaved note and leaves the original unchanged.
 - Familiar keyboard shortcuts on Windows.
 
 ## App Screenshot
@@ -78,7 +75,7 @@ Click a screenshot to view it full size.
 | Windows (portable) | [plain-rtf.exe](https://github.com/PlainTxtOffice/plain-rtf/releases/latest/download/plain-rtf.exe) | Runs without installation. |
 | Windows (installer) | [plain-rtf-setup.exe](https://github.com/PlainTxtOffice/plain-rtf/releases/latest/download/plain-rtf-setup.exe) | |
 | iPhone | [App Store](https://apps.apple.com/app/id6843523102) | Version 1.1.0. Needs iOS 26.4 or later. |
-| Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plainrtf) | Version 1.1.0. Needs Android 9 or later. |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plainrtf) | Version 1.0.4. Needs Android 9 or later. |
 
 The Windows builds are for x64 (64-bit) and do not need Python installed.
 
@@ -93,8 +90,7 @@ Send bug reports and feature requests to
 [feedback@plaintxtoffice.com](mailto:feedback@plaintxtoffice.com) or through the
 [contact page](https://plaintxtoffice.com/contact/). On iPhone and Android,
 **Send Feedback** on the Home screen prepares the email for you. On Windows,
-**Help > Send Feedback...** does the same from version 0.2.0; version 0.1.0 has
-no feedback command in the app.
+version 0.1.0 has no feedback command in the app.
 
 ## License
 
