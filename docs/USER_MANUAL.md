@@ -1,8 +1,10 @@
 ---
-last_updated: 2026-12-01
-version: 7.0.0
+last_updated: 2026-12-06
+version: 7.0.2
 product_versions:
-  windows: "0.1.0"
+  windows: "0.2.0"
+  ios: "1.1.0"
+  android: "1.1.0"
 generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 ---
 
@@ -12,14 +14,23 @@ generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 
 Plain RTF is an editor for people writing quick rich-text notes on Windows.
 It supports text formatting, lists, simple tables, and embedded images through
-a graphical interface. It is a desktop program, named **RTF Editor** in its
-window, which can also be started from a terminal. This manual covers
+a graphical interface. It is a desktop program, named **PlainRTF** in its
+window from version 0.2.0 (**RTF Editor** in 0.1.0), which can also be
+started from a terminal. This manual covers
 installation and everyday use.
 <!-- Verified from: platform/windows/pyproject.toml [project]; platform/windows/plain_rtf/gui/menus/help.py [ABOUT_TEXT]; platform/windows/plain_rtf/main.py [main] -->
 
-The Android and iOS apps were withdrawn from Google Play and the App Store on
-2026-12-01 and are no longer covered by this manual.
+The iOS app was withdrawn from the App Store on 2026-12-01 and is no longer
+covered by this manual. The Android app returned to Google Play on 2026-12-05;
+this manual does not cover it yet, and its Help screen describes it.
 <!-- Verified from: README.md [About] -->
+
+Platform difference: from version 1.1.0, the Android app aligns paragraphs
+left, center, or right, and has no Justify choice, because Android can justify
+only a whole document. A paragraph justified on another device keeps
+`align=justify` when the Android app saves it, but the Android app shows it
+left-aligned.
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plainrtf/ui/editor/FormatToolbar.kt [ALIGNMENT_CHOICES]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plainrtf/ui/editor/RichTextSpans.kt [ParagraphAlignSpan] -->
 
 Documents use the application's **Plain Text RTF** format. Although filenames
 normally end in `.rtf`, these are UTF-8 text files beginning with `PTRTF/1`.
@@ -60,7 +71,7 @@ To use the portable program:
 
 Open **Plain RTF** from the Start menu if you used the installer, or
 double-click the portable `plain-rtf.exe`. The program opens an empty document
-titled **Untitled - RTF Editor**. The status bar shows **New document** and
+titled **Untitled - PlainRTF**. The status bar shows **New document** and
 **0 characters**.
 <!-- Verified from: platform/windows/packaging/advanced-installer/plain-rtf.aip [Shortcut]; platform/windows/plain_rtf/main.py [main]; platform/windows/plain_rtf/gui/views/root_window.py [__init__, _update_title, _set_saved_state, _update_char_count] -->
 
@@ -99,7 +110,7 @@ The window has these areas:
 | Title bar | Shows the current filename, or **Untitled**. A leading `*` marks unsaved changes. |
 | **File** menu | Create, open, save, rename through **Save As...**, or exit. |
 | **Format** menu | Format selected text, change list markers, and insert tables or images. |
-| **Help** menu | Open **Keyboard Shortcuts**, **RTF Support**, or **About RTF Editor**. |
+| **Help** menu | Open **Keyboard Shortcuts**, **RTF Support**, **Send Feedback...**, or **About PlainRTF**. |
 | Status bar, left | Reports actions and hints, such as **Unsaved changes** or **Opened notes.rtf**. |
 | Status bar, right | Counts document characters; each embedded image counts as one. |
 <!-- Verified from: platform/windows/plain_rtf/gui/menus/file.py [build_file_menu]; platform/windows/plain_rtf/gui/menus/format.py [build_format_menu]; platform/windows/plain_rtf/gui/menus/help.py [build_help_menu]; platform/windows/plain_rtf/gui/views/root_window.py [_update_title, _build_status_bar, _update_char_count] -->
@@ -289,7 +300,7 @@ in the text area are included when saving.
 
 1. Open **Help**.
 1. Choose **Keyboard Shortcuts** for the application shortcuts, **RTF Support**
-   for the supported document features, or **About RTF Editor** for a brief
+   for the supported document features, or **About PlainRTF** for a brief
    description.
 1. Dismiss the dialog to resume editing.
 <!-- Verified from: platform/windows/plain_rtf/gui/menus/help.py [build_help_menu, show_keyboard_shortcuts, show_rtf_support, show_about] -->
@@ -362,7 +373,8 @@ treated as a filename; use the **Help** menu for assistance.
 | **Format** | **Insert Image...** | None assigned. | Chooses an image file to insert. |
 | **Help** | **Keyboard Shortcuts** | None assigned. | Displays the application shortcut list. |
 | **Help** | **RTF Support** | None assigned. | Describes the native format and features. |
-| **Help** | **About RTF Editor** | None assigned. | Displays the application description. |
+| **Help** | **Send Feedback...** | None assigned. | Opens the feedback dialog. |
+| **Help** | **About PlainRTF** | None assigned. | Displays the application description. |
 <!-- Verified from: platform/windows/plain_rtf/gui/menus/file.py [build_file_menu]; platform/windows/plain_rtf/gui/menus/format.py [build_format_menu]; platform/windows/plain_rtf/gui/menus/help.py [build_help_menu]; platform/windows/plain_rtf/gui/views/root_window.py [_bind_shortcuts] -->
 
 The editing area also supports these Windows text shortcuts:
@@ -413,7 +425,7 @@ its next save writes its current contents over the file.
 1. Open a saved document in a text editor that supports UTF-8.
 1. Keep `PTRTF/1` as the exact first line, with no leading spaces.
 1. Edit the body using ordinary text and, if needed, the markers below.
-1. Save as UTF-8, then open the file in RTF Editor to check it.
+1. Save as UTF-8, then open the file in PlainRTF to check it.
 
 This is a complete valid example:
 
@@ -545,23 +557,23 @@ Send bug reports and feature requests to
 
 | Platform | How to open feedback |
 | --- | --- |
-| Windows | Version 0.1.0 has no feedback command. **Help > Send Feedback...** is in development for the next Windows release. |
-<!-- Verified from: https://github.com/PlainTxtOffice/plain-rtf/releases [v0.1.0, 2026-11-10]; platform/windows/plain_rtf/gui/menus/help.py [build_help_menu]; platform/windows/plain_rtf/gui/feedback.py -->
+| Windows | **Help > Send Feedback...**, from version 0.2.0. Version 0.1.0 has no feedback command. |
+<!-- Verified from: platform/windows/pyproject.toml [project]; platform/windows/plain_rtf/gui/menus/help.py [build_help_menu]; platform/windows/plain_rtf/gui/feedback.py -->
 
-### Send feedback on Windows (in development)
+### Send feedback on Windows
 
-The Windows release available now, version 0.1.0, has no feedback command;
-write to `feedback@plaintxtoffice.com` or use the
-[contact form](https://plaintxtoffice.com/contact/). The next Windows release
-adds a feedback dialog:
+Version 0.2.0 adds a feedback dialog. In version 0.1.0, which has no feedback
+command, write to `feedback@plaintxtoffice.com` or use the
+[contact form](https://plaintxtoffice.com/contact/).
 
 1. Choose **Help > Send Feedback...**.
 1. Click **Report a Bug** or **Request a Feature**. Your email app opens a
-   message to `feedback@plaintxtoffice.com` with the app version and your
-   Windows version filled in; your documents are not included.
+   message to `feedback@plaintxtoffice.com` with the app version, your
+   Windows version and build, the processor architecture and the Tk version
+   filled in; your documents are not included.
 1. Review or change it, then send it. Nothing is sent unless you send it.
 1. To use the website instead, click **Open Contact Form**.
-<!-- Verified from: https://github.com/PlainTxtOffice/plain-rtf/releases [v0.1.0]; platform/windows/plain_rtf/gui/menus/help.py [build_help_menu]; platform/windows/plain_rtf/gui/feedback.py -->
+<!-- Verified from: platform/windows/plain_rtf/gui/menus/help.py [build_help_menu]; platform/windows/plain_rtf/gui/feedback.py [system_summary, feedback_mailto] -->
 
 ## Glossary
 
