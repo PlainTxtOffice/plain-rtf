@@ -72,8 +72,8 @@ Click a screenshot to view it full size.
 
 | Platform | Download | Notes |
 | --- | --- | --- |
-| Windows (portable) | [plain-rtf.exe](https://github.com/PlainTxtOffice/plain-rtf/releases/latest/download/plain-rtf.exe) | Runs without installation. |
-| Windows (installer) | [plain-rtf-setup.exe](https://github.com/PlainTxtOffice/plain-rtf/releases/latest/download/plain-rtf-setup.exe) | |
+| Windows (portable) | [plain-rtf.exe](https://github.com/PlainTxtOffice/plain-rtf/releases/latest/download/plain-rtf.exe) | Version 0.2.1. Runs without installation. |
+| Windows (installer) | [plain-rtf-setup.exe](https://github.com/PlainTxtOffice/plain-rtf/releases/latest/download/plain-rtf-setup.exe) | Version 0.2.1. |
 | iPhone | [App Store](https://apps.apple.com/app/id6843523102) | Version 1.1.0. Needs iOS 26.4 or later. |
 | Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plainrtf) | Version 1.0.4. Needs Android 9 or later. |
 
@@ -90,7 +90,7 @@ Send bug reports and feature requests to
 [feedback@plaintxtoffice.com](mailto:feedback@plaintxtoffice.com) or through the
 [contact page](https://plaintxtoffice.com/contact/). On iPhone and Android,
 **Send Feedback** on the Home screen prepares the email for you. On Windows,
-version 0.1.0 has no feedback command in the app.
+**Help > Send Feedback...** does the same from version 0.2.0.
 
 ## License
 

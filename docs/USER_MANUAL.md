@@ -1,8 +1,8 @@
 ---
-last_updated: 2026-12-06
-version: 7.0.4
+last_updated: 2026-12-08
+version: 7.0.5
 product_versions:
-  windows: "0.2.0"
+  windows: "0.2.1"
   ios: "1.1.0"
   android: "1.1.0"
 generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
