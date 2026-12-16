@@ -13,7 +13,7 @@
   </defs>
   <g clip-path="url(#github-readme-corners)">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" x="0" y="0" width="1024" height="1024">
-<title>Plain RTF icon</title>
+<title>PlainRTF icon</title>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6ECF5"/></linearGradient><linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="0" y1="235" x2="0" y2="780"><stop offset="0" stop-color="#3D9BFF"/><stop offset="1" stop-color="#0A6CFF"/></linearGradient>
 <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#00194D" flood-opacity="0.35"/></filter></defs>
 <rect width="1024" height="1024" fill="url(#bg)"/>

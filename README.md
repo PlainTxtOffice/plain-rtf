@@ -1,4 +1,4 @@
-<!-- last_updated: 2026-12-06 -->
+<!-- last_updated: 2026-12-16 -->
 <!-- Authoring guidance: dev-docs/specs/README_SPEC.instructions.md -->
 <!-- rumdl-disable MD033 MD041 -->
 <p align="center">
@@ -46,9 +46,18 @@ full syntax.
 - Embedded PNG and JPEG images. Paste an image, insert one with a command, or
   drag one in. On iPhone and Android, insert one from the photo library; its
   location is removed.
-- Paragraph alignment on iPhone: left, center, right, or justified.
-- On iPhone, opening a Microsoft RTF file, such as one from Word or TextEdit,
-  converts it into a new unsaved note and leaves the original unchanged.
+- Paragraph alignment: left, center, right, or justified on iPhone; left,
+  center, or right on Android.
+- On iPhone and Android, opening a Microsoft RTF file, such as one from Word or
+  TextEdit, converts it into a new unsaved note and leaves the original
+  unchanged.
+- On iPhone and Android, Recent Documents on the home screen, and a Default
+  Folder in Settings whose notes the home screen lists.
+- An Appearance setting of System, Light, or Dark, on Windows from version
+  0.3.0 and on iPhone and Android from version 1.3.0.
+- In Dark mode, text in a hard-to-read color, such as black, shows in a
+  readable color on screen. The file keeps the saved color. Works on Android,
+  on Windows from version 0.3.0, and on iPhone from version 1.3.0.
 - Familiar keyboard shortcuts on Windows.
 
 ## App Screenshot
@@ -72,12 +81,12 @@ Click a screenshot to view it full size.
 
 | Platform | Download | Notes |
 | --- | --- | --- |
-| Windows (portable) | [plain-rtf.exe](https://github.com/PlainTxtOffice/plain-rtf/releases/latest/download/plain-rtf.exe) | Version 0.2.1. Runs without installation. |
-| Windows (installer) | [plain-rtf-setup.exe](https://github.com/PlainTxtOffice/plain-rtf/releases/latest/download/plain-rtf-setup.exe) | Version 0.2.1. |
-| iPhone | [App Store](https://apps.apple.com/app/id6843523102) | Version 1.1.0. Needs iOS 26.4 or later. |
-| Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plainrtf) | Version 1.0.4. Needs Android 9 or later. |
+| Windows (Microsoft Store) | [Microsoft Store](https://apps.microsoft.com/detail/9N35XQ7N3ZD1) | Updates automatically. |
+| Windows (installer) | [plain-rtf-setup.exe](https://github.com/PlainTxtOffice/plain-rtf/releases/latest/download/plain-rtf-setup.exe) | Signed installer. |
+| iPhone | [App Store](https://apps.apple.com/app/id6843523102) | Needs iOS 26.4 or later. |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plainrtf) | Needs Android 9 or later. |
 
-The Windows builds are for x64 (64-bit) and do not need Python installed.
+The Windows installer is for x64 (64-bit) and does not need Python installed.
 
 ## User Manual
 

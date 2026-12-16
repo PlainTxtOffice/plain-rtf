@@ -1,10 +1,10 @@
 ---
-last_updated: 2026-12-08
-version: 7.0.5
+last_updated: 2026-12-16
+version: 7.1.0
 product_versions:
-  windows: "0.2.1"
-  ios: "1.1.0"
-  android: "1.1.0"
+  windows: "0.3.0"
+  ios: "1.3.0"
+  android: "1.3.0"
 generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 ---
 
@@ -45,39 +45,43 @@ They are not Microsoft RTF documents and cannot be exchanged as Microsoft RTF.
 
 ### Install on Windows
 
-The release offers two downloads. Use either one:
-
-- `plain-rtf-setup.exe` installs the program on the computer.
-- `plain-rtf.exe` is a portable program that runs without installation.
+Get PlainRTF from the
+[Microsoft Store](https://apps.microsoft.com/detail/9N35XQ7N3ZD1), or use the
+installer from the latest release. Microsoft Store downloads update
+automatically.
 
 To use the installer:
 
 1. Download `plain-rtf-setup.exe` from the latest release.
 1. Run it and follow its prompts. It needs administrator permission, and it
    installs the program for every user of the computer under `Program Files`.
-1. Find the program in the **Plain RTF** folder of the Start menu.
+1. Find the program in the **PlainRTF** folder of the Start menu.
 
-To use the portable program:
+To update, run the newer installer. It replaces the old version and keeps
+your settings.
 
-1. Download `plain-rtf.exe` from the latest release.
-1. Move it to a folder you are allowed to write to. It keeps its diagnostic
-   log in a `plain-rtf-data/` folder beside itself.
-<!-- Verified from: README.md [Download]; platform/windows/scripts/advanced_installer/README.md [Persistent Installer Project]; platform/windows/packaging/advanced-installer/plain-rtf.aip [ALLUSERS, SET_APPDIR, SET_SHORTCUTDIR, Shortcut]; platform/windows/plain_rtf/config/path_handler.py [_look_runtime_storage] -->
+If you used the portable copy of version 0.2.1 or earlier, move to the
+installer:
+
+1. Move any documents you saved inside the portable folder to another folder,
+   such as `Documents`.
+1. Install PlainRTF with the installer or from the Microsoft Store.
+1. Delete the portable folder.
+<!-- Verified from: README.md [Download]; dev-docs/store_listings/microsoft_store.md; platform/windows/scripts/advanced_installer/README.md [Persistent Installer Project]; platform/windows/packaging/advanced-installer/plain-rtf.aip [ALLUSERS, SET_APPDIR, SET_SHORTCUTDIR, Shortcut] -->
 
 ## Starting the Program
 
 ### Start on Windows
 
-Open **Plain RTF** from the Start menu if you used the installer, or
-double-click the portable `plain-rtf.exe`. The program opens an empty document
-titled **Untitled - PlainRTF**. The status bar shows **New document** and
-**0 characters**.
+Open **PlainRTF** from the Start menu. The program opens an empty
+document titled **Untitled - PlainRTF**. The status bar shows **New document**
+and **0 characters**.
 <!-- Verified from: platform/windows/packaging/advanced-installer/plain-rtf.aip [Shortcut]; platform/windows/plain_rtf/main.py [main]; platform/windows/plain_rtf/gui/views/root_window.py [__init__, _update_title, _set_saved_state, _update_char_count] -->
 
 To open an existing document immediately, start the program from a terminal
 and supply the document's path as the first argument. Run the command from the
 folder that holds `plain-rtf.exe`; the installer's default is
-`C:/Program Files/Plain Text Office LLC/Plain RTF/`. Quote paths containing
+`C:/Program Files/Plain Text Office/PlainRTF/`. Quote paths containing
 spaces:
 
 ```powershell
@@ -107,12 +111,13 @@ The window has these areas:
 | Area | What it tells you or lets you do |
 | --- | --- |
 | Title bar | Shows the current filename, or **Untitled**. A leading `*` marks unsaved changes. |
-| **File** menu | Create, open, save, rename through **Save As...**, or exit. |
+| **File** menu | Create, open, save, rename through **Save As...**, open **Settings...**, or exit. |
 | **Format** menu | Format selected text, change list markers, and insert tables or images. |
 | **Help** menu | Open **Keyboard Shortcuts**, **RTF Support**, **Send Feedback...**, or **About PlainRTF**. |
+| **Send Feedback** | Opens the feedback dialog in one click, from the menu bar. |
 | Status bar, left | Reports actions and hints, such as **Unsaved changes** or **Opened notes.rtf**. |
 | Status bar, right | Counts document characters; each embedded image counts as one. |
-<!-- Verified from: platform/windows/plain_rtf/gui/menus/file.py [build_file_menu]; platform/windows/plain_rtf/gui/menus/format.py [build_format_menu]; platform/windows/plain_rtf/gui/menus/help.py [build_help_menu]; platform/windows/plain_rtf/gui/views/root_window.py [_update_title, _build_status_bar, _update_char_count] -->
+<!-- Verified from: platform/windows/plain_rtf/gui/menus/file.py [build_file_menu]; platform/windows/plain_rtf/gui/menus/format.py [build_format_menu]; platform/windows/plain_rtf/gui/menus/help.py [build_help_menu]; platform/windows/plain_rtf/gui/menus/menu.py [build_menu_bar]; platform/windows/plain_rtf/gui/views/root_window.py [_update_title, _build_status_bar, _update_char_count] -->
 
 ## Everyday Tasks
 
@@ -298,21 +303,57 @@ in the text area are included when saving.
 ### Look up help while working
 
 1. Open **Help**.
-1. Choose **Keyboard Shortcuts** for the application shortcuts, **RTF Support**
-   for the supported document features, or **About PlainRTF** for a brief
-   description.
-1. Dismiss the dialog to resume editing.
-<!-- Verified from: platform/windows/plain_rtf/gui/menus/help.py [build_help_menu, show_keyboard_shortcuts, show_rtf_support, show_about] -->
+1. Choose **Keyboard Shortcuts** (**Ctrl+/**) for the list of shortcuts,
+   **RTF Support** for the supported document features, or
+   **About PlainRTF** for the version and links to the website, Privacy
+   Policy, Terms of Service, and this manual.
+1. Close the window to resume editing.
+<!-- Verified from: platform/windows/plain_rtf/gui/menus/help.py [build_help_menu, show_rtf_support]; platform/windows/plain_rtf/gui/shortcuts.py [shortcut_rows, ShortcutsDialog]; platform/windows/plain_rtf/gui/about.py [AboutDialog, LINKS] -->
 
 ## Settings and Preferences
 
-Not Applicable.
+Open **File > Settings...**, or press **Ctrl+,**. Settings take effect at
+once and are kept for the next time you start PlainRTF.
 
-There is no user preferences dialog or user-editable settings file. The
-**Format** choices described above change document content, take effect
-immediately, and persist in that document when saved. They are not global
-preferences for later documents or sessions.
-<!-- Verified from: platform/windows/plain_rtf/gui/menus/menu.py [build_menu_bar]; platform/windows/plain_rtf/gui/menus/format.py [build_format_menu]; platform/windows/plain_rtf/gui/views/root_window.py [__init__, _save_document]; platform/windows/plain_rtf/domains/documents/plain_text_rtf.py [_format_style_attributes] -->
+| Setting | What it does | Values | Default |
+| --- | --- | --- | --- |
+| **Appearance** | Shows PlainRTF light or dark. | **System** follows the Windows app mode, **Light**, or **Dark**. | **System** |
+<!-- Verified from: platform/windows/plain_rtf/gui/menus/file.py [build_file_menu]; platform/windows/plain_rtf/gui/settings_dialog.py [SettingsDialog]; platform/windows/plain_rtf/config/settings.py [APPEARANCES, AppSettings]; platform/windows/plain_rtf/gui/views/root_window.py [_set_appearance, _poll_system_theme] -->
+
+Appearance changes only how PlainRTF looks on screen. Colors saved in a
+document never change with it; see
+[About Colors in Dark Mode](#about-colors-in-dark-mode). The **Settings**
+window also has **Send Feedback...** and **About PlainRTF**.
+<!-- Verified from: platform/windows/plain_rtf/gui/theme.py [apply_palette]; platform/windows/plain_rtf/gui/settings_dialog.py [SettingsDialog] -->
+
+On iPhone and Android (from version 1.3.0), tap the gear button on the
+home screen to open **Settings**. A change applies at once and is kept for
+the next time you open PlainRTF.
+
+| Setting | What it does | Values | Default |
+| --- | --- | --- | --- |
+| **Appearance** | Shows PlainRTF light or dark. | **System** follows the device's Light or Dark setting, **Light**, or **Dark**. | **System** |
+<!-- Verified from: platform/ios/plain_rtf/Appearance.swift [AppearanceChoice, AppearancePicker]; platform/ios/plain_rtf/SettingsView.swift [SettingsView]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plainrtf/ui/info/SettingsScreen.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plainrtf/domain/session/AppearanceStore.kt -->
+
+Platform difference: on Android 12 and later, the launch screen follows the
+**Appearance** choice. On Android 9 to 11, it follows the device's setting.
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plainrtf/MainActivity.kt -->
+
+The **Format** choices change document content and are saved in that
+document. They are not preferences for later documents.
+<!-- Verified from: platform/windows/plain_rtf/gui/menus/format.py [build_format_menu]; platform/windows/plain_rtf/domains/documents/plain_text_rtf.py [_format_style_attributes] -->
+
+### About Colors in Dark Mode
+
+In Dark mode the page is dark, so some saved colors would be hard to read.
+On Windows (from version 0.3.0), Android, and iPhone (from version 1.3.0),
+PlainRTF draws such text in a readable color on screen only. Black text
+shows as white, and light text on a yellow highlight shows as black. Colors
+that are easy to read show exactly as saved.
+
+The file always keeps the colors you chose. Saving in Dark mode writes the
+same colors as saving in Light mode, and copied text keeps the saved colors.
+<!-- Verified from: platform/windows/plain_rtf/gui/readable_colors.py [readable_color, refresh_readable_colors]; platform/windows/plain_rtf/gui/views/text_buffer.py [read_document_from_text]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plainrtf/ui/editor/TextAppearance.kt [readableColor]; platform/ios/plain_rtf/ReadableColor.swift [ReadableColor.readable, ReadableColor.apply] -->
 
 ## Importing and Exporting
 
@@ -360,6 +401,7 @@ treated as a filename; use the **Help** menu for assistance.
 | **File** | **Open...** | **Ctrl+O** | Opens a native document. |
 | **File** | **Save** | **Ctrl+S** | Saves to the current path, asking for one if needed. |
 | **File** | **Save As...** | **Ctrl+Shift+S** | Saves to a chosen path and makes it current. |
+| **File** | **Settings...** | **Ctrl+,** | Opens the Settings window. |
 | **File** | **Exit** | None assigned. | Closes after any save prompt. |
 | **Format** | **Bold** | **Ctrl+B** | Toggles bold on the selection. |
 | **Format** | **Italic** | **Ctrl+I** | Toggles italics on the selection. |
@@ -370,10 +412,11 @@ treated as a filename; use the **Help** menu for assistance.
 | **Format** | **Bullet List**, **Numbered List** | None assigned. | Toggles markers on the current or selected lines. |
 | **Format** | **Insert Table** | None assigned. | Inserts the tab-separated template. |
 | **Format** | **Insert Image...** | None assigned. | Chooses an image file to insert. |
-| **Help** | **Keyboard Shortcuts** | None assigned. | Displays the application shortcut list. |
+| **Help** | **Keyboard Shortcuts** | **Ctrl+/** | Lists every shortcut, read from the menus. |
 | **Help** | **RTF Support** | None assigned. | Describes the native format and features. |
 | **Help** | **Send Feedback...** | None assigned. | Opens the feedback dialog. |
-| **Help** | **About PlainRTF** | None assigned. | Displays the application description. |
+| **Help** | **About PlainRTF** | None assigned. | Shows the version and links to the app's pages. |
+| Menu bar | **Send Feedback** | None assigned. | Opens the feedback dialog in one click. |
 <!-- Verified from: platform/windows/plain_rtf/gui/menus/file.py [build_file_menu]; platform/windows/plain_rtf/gui/menus/format.py [build_format_menu]; platform/windows/plain_rtf/gui/menus/help.py [build_help_menu]; platform/windows/plain_rtf/gui/views/root_window.py [_bind_shortcuts] -->
 
 The editing area also supports these Windows text shortcuts:
@@ -400,18 +443,14 @@ or text paste behavior described above.
 | --- | --- | --- |
 | Your `.rtf` documents | The folder you choose when saving. | Stores text, formatting, and embedded images. May be edited as UTF-8 text using the rules below. |
 | Original image files | Wherever you selected them. | Read when inserted; the document stores its own image content. |
-| `logs/rtf-editor.log` | Under `plain-rtf-data/` beside a portable executable; under `%LOCALAPPDATA%/plain-rtf/` for an installed application. | Diagnostic output. Read it when investigating problems; it is not a document or preferences file. |
+| `data/settings.json` | Under `%LOCALAPPDATA%/plain-rtf/`. | Your **Settings** choices. Change them in the **Settings** window rather than by hand; a damaged file is ignored and the defaults are used. |
+| `logs/rtf-editor.log` | Under `%LOCALAPPDATA%/plain-rtf/`. | Diagnostic output. Read it when investigating problems; it is not a document or preferences file. |
 | `logs/rtf-editor.1.log` through `logs/rtf-editor.3.log` | Beside the main log. | Older diagnostic output retained as the log rotates at approximately 1,000,000 bytes. |
 <!-- Verified from: platform/windows/plain_rtf/adapters/files.py [read_rtf, write_rtf]; platform/windows/plain_rtf/gui/views/root_window.py [_save_document_as]; platform/windows/plain_rtf/domains/documents/plain_text_rtf.py [_format_image]; platform/windows/plain_rtf/gui/app.py [launch_app]; platform/windows/plain_rtf/config/path_handler.py [LOGS_DIR, APP_ROOT]; platform/windows/plain_rtf/config/logging/log_config.py [configure_logging, _rotating_handler_factory] -->
 
-The portable executable needs a writable folder. Its application data
-stays beside it and is not redirected to AppData if that folder cannot be
-written. If **Cannot write application data** appears, move the executable to a
-writable folder and try again. Your documents still use the paths you select
-when saving. The portable data folder follows the executable's name:
-`My Notes.exe` uses `My Notes-data/`. Rename its existing data folder too if you
-want to retain the logs when renaming the executable.
-<!-- Verified from: platform/windows/plain_rtf/config/path_handler.py [STORAGE_MODE, ROOT_DIR]; platform/windows/plain_rtf/gui/app.py [_show_storage_error]; platform/windows/plain_rtf/gui/views/root_window.py [_save_document_as] -->
+Windows keeps the Microsoft Store version's copies of these files in that
+app's own package folder, and removes them when you uninstall it.
+<!-- Verified from: platform/windows/scripts/msix/build_msix.ps1; platform/windows/plain_rtf/config/path_handler.py [STORAGE_MODE, ROOT_DIR] -->
 
 Use **Save As...** to change a document's storage location. Save or close the
 document before editing its file elsewhere, then reopen it to load those
@@ -552,27 +591,28 @@ edit their text directly, and list commands help add or remove the prefixes.
 
 Send bug reports and feature requests to
 [feedback@plaintxtoffice.com](mailto:feedback@plaintxtoffice.com) or through the
-[contact page](https://plaintxtoffice.com/contact/).
+[feedback form](https://plaintxtoffice.com/feedback/).
 
 | Platform | How to open feedback |
 | --- | --- |
-| Windows | **Help > Send Feedback...**, from version 0.2.0. Version 0.1.0 has no feedback command. |
-<!-- Verified from: platform/windows/pyproject.toml [project]; platform/windows/plain_rtf/gui/menus/help.py [build_help_menu]; platform/windows/plain_rtf/gui/feedback.py -->
+| Windows | **Send Feedback** in the menu bar, **Help > Send Feedback...**, or **Send Feedback...** in the **Settings** and **About PlainRTF** windows. Version 0.1.0 has no feedback command. |
+<!-- Verified from: platform/windows/pyproject.toml [project]; platform/windows/plain_rtf/gui/menus/help.py [build_help_menu]; platform/windows/plain_rtf/gui/settings_dialog.py [SettingsDialog]; platform/windows/plain_rtf/gui/about.py [AboutDialog]; platform/windows/plain_rtf/gui/feedback.py -->
 
 ### Send feedback on Windows
 
 Version 0.2.0 adds a feedback dialog. In version 0.1.0, which has no feedback
 command, write to `feedback@plaintxtoffice.com` or use the
-[contact form](https://plaintxtoffice.com/contact/).
+[feedback form](https://plaintxtoffice.com/feedback/).
 
-1. Choose **Help > Send Feedback...**.
+1. Click **Send Feedback** in the menu bar.
 1. Click **Report a Bug** or **Request a Feature**. Your email app opens a
    message to `feedback@plaintxtoffice.com` with the app version, your
    Windows version and build, the processor architecture and the Tk version
    filled in; your documents are not included.
 1. Review or change it, then send it. Nothing is sent unless you send it.
-1. To use the website instead, click **Open Contact Form**.
-<!-- Verified from: platform/windows/plain_rtf/gui/menus/help.py [build_help_menu]; platform/windows/plain_rtf/gui/feedback.py [system_summary, feedback_mailto] -->
+1. To use the website instead, click **Use the Web Form**. It opens the
+   feedback form in your browser.
+<!-- Verified from: platform/windows/plain_rtf/gui/menus/help.py [build_help_menu]; platform/windows/plain_rtf/gui/feedback.py [system_summary, feedback_mailto, WEB_FORM_URL] -->
 
 ## Glossary
 
