@@ -1,6 +1,6 @@
 ---
-last_updated: 2026-11-23
-version: 1.1.0
+last_updated: 2026-12-17
+version: 1.1.4
 format_version: "PTRTF/1"
 product_version: "0.1.0"
 ---
@@ -14,13 +14,16 @@ revision above is independent of the format identifier `PTRTF/1`.
 
 Plain Text RTF is a custom format, not Microsoft Rich Text Format. The app
 normally uses the `.rtf` extension, but changing a file's extension does not
-convert its contents. Microsoft RTF control words and groups are not supported.
+convert its contents. Microsoft RTF control words and groups are not part of
+this format. The apps can open a Microsoft RTF file by converting it into a new
+Plain Text RTF document, but they never write Microsoft RTF.
 See the [user manual](USER_MANUAL.md) for editor operations.
 
 Paragraph alignment (the `align` attribute) was added in revision 1.1.0 of this
-document. The iOS app reads and writes it. The Windows and Android apps do not
-yet: they open such files, show every paragraph in the default alignment, and
-drop `align` when they save. See [Paragraph Alignment](#paragraph-alignment).
+document. The iOS app, the Android app from version 1.1.0, and the Windows app
+from version 0.4.0 read and write it. Earlier Windows and Android versions open
+such files, show every paragraph in the default alignment, and drop `align`
+when they save. See [Paragraph Alignment](#paragraph-alignment).
 
 ## Encoding and Header
 
@@ -147,7 +150,9 @@ character is styled text, a line feed, or an image. `align` on a later span or
 image in the same paragraph is ignored there. A span that crosses a line feed
 supplies its value to every paragraph that starts inside it. An image marker
 may carry its own `align`; without one, an image inside a style span takes that
-span's value, and an image outside a span has the default.
+span's value, and an image outside a span has the default. An image marker
+whose own `align` value is invalid is read as if it had none, so it takes
+its line's alignment.
 
 The writer puts the paragraph's value on every style span and every image
 marker in the paragraph, including the span that holds its line feed. Text that
@@ -184,10 +189,32 @@ One attribute is optional:
 | `align` | A [paragraph alignment](#paragraph-alignment) value. |
 
 The reader uses strict Base64 decoding: whitespace, line wrapping, and invalid
-Base64 characters are rejected. The decoded payload must load successfully
-with Pillow, and its detected format must match `image`. Actual pixel width
-and height come from the encoded image. The marker's dimensions describe the
+Base64 characters make the payload invalid. The decoded payload's PNG or JPEG
+header must match `image`. A payload within the
+[picture size limits](#picture-size-limits) must also load successfully with
+Pillow; a larger one is accepted without full decoding. Actual pixel width and
+height come from the encoded image. The marker's dimensions describe the
 display size and may differ from those actual dimensions.
+
+### Damaged Pictures
+
+A picture is damaged when its marker is well formed but its data is bad: the
+payload is not valid Base64, its header cannot be read, its header names the
+other format, or a picture within the size limits does not decode. A damaged
+picture does not stop the document from opening:
+
+- The reader keeps the payload text exactly as written, with the marker's
+  `image` value and display size.
+- An editor shows the picture as a placeholder of its display size and tells
+  the user once that pictures are damaged.
+- The writer emits the marker with the original payload text and `image`
+  value unchanged.
+
+A malformed marker, one with no usable `image`, `width`, `height`, or
+`payload` (an empty payload counts as none), still makes the document
+invalid. Released apps up to Windows
+0.3.0 and iOS and Android 1.3.0 refuse a document with a damaged picture;
+Windows 0.4.0 and iOS and Android 1.4.0 open it.
 
 Unknown additional image attributes are ignored. Style attributes other than
 `align` on an image marker have no effect, and none of them style surrounding
@@ -198,6 +225,19 @@ PNG and JPEG are the only formats stored in image markers. The editor can
 convert other readable image formats to PNG when inserting them; that import
 conversion does not extend the file format. Image markers contain embedded
 bytes, not filesystem paths or remote URLs.
+
+### Picture Size Limits
+
+Writers should keep each picture within 32 MB of encoded bytes and 50 million
+pixels. The apps make a larger picture smaller, keeping its shape, rotation,
+and transparency, when it is inserted or imported from Microsoft RTF. These
+limits are advice for writers, not a validity rule:
+
+- A reader never rejects, drops, or shrinks a picture in an existing file
+  because of its size, and writes its bytes back unchanged.
+- A reader may take a picture's format and pixel size from its PNG or JPEG
+  header and skip full decoding when the picture is over a limit.
+- An editor may show such a picture as a placeholder of its display size.
 
 ## Lists, Tables, and Document Model
 
@@ -263,10 +303,13 @@ Before [[image=png;width=40;height=20;payload=BASE64_PNG_BYTES]] after.
 
 ## Errors and Implementation References
 
-Malformed headers, marker syntax, style boundaries, and invalid image content
-are rejected rather than silently treated as ordinary text. The codec normally
-reports these as `PlainTextRtfError`, a `ValueError` subclass. UTF-8 decoding,
-filesystem, resource-limit, and image-library failures can occur separately.
+Malformed headers, marker syntax, style boundaries, and malformed image
+markers are rejected rather than silently treated as ordinary text. Damaged
+picture data is kept, as [Damaged Pictures](#damaged-pictures) describes;
+released apps up to Windows 0.3.0 and iOS and Android 1.3.0 reject it. The
+codec normally reports these as `PlainTextRtfError`, a `ValueError` subclass.
+UTF-8 decoding, filesystem, resource-limit, and image-library failures can
+occur separately.
 The format defines no document-size, image-count, or decoded-pixel budget;
 readers handling untrusted files should set their own resource limits.
 
@@ -287,9 +330,12 @@ This specification is grounded in these implementation and test sources:
   and [file tests](../platform/windows/tests/adapters/test_files.py): round
   trips and rejection cases.
 
-Paragraph alignment is grounded in the iOS implementation instead, until the
-Windows and Android codecs add it:
+Paragraph alignment is grounded in the Windows codec too, and was first
+written for iOS:
 
+- [Windows alignment tests](../platform/windows/tests/domains/documents/test_paragraph_alignment.py):
+  the first-character rule, writer order, image markers, and the iOS sample
+  file read and written byte for byte.
 - [iOS codec](../platform/ios/plain_rtf/PlainTextRTF.swift): `align` parsing,
   the first-character rule (`alignedByParagraph`), and serialization.
 - [iOS codec tests](../platform/ios/plain_rtfTests/PlainTextRTFTests.swift):

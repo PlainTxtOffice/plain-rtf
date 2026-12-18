@@ -41,16 +41,18 @@ full syntax.
 ## Features
 
 - Bold, italic, underline, and strikethrough.
-- Font families, font sizes, text colors, and background highlighting.
+- Font families, font sizes, text colors, and highlights.
 - Bulleted and numbered lists, plus simple text tables.
 - Embedded PNG and JPEG images. Paste an image, insert one with a command, or
   drag one in. On iPhone and Android, insert one from the photo library; its
   location is removed.
-- Paragraph alignment: left, center, right, or justified on iPhone; left,
-  center, or right on Android.
-- On iPhone and Android, opening a Microsoft RTF file, such as one from Word or
+- Paragraph alignment: left, center, right, or justified, on iPhone, on
+  Android from version 1.4.0, and on Windows from version 0.4.0. Android and
+  Windows show justified paragraphs aligned left.
+- Opening an RTF file from another app, such as one saved from Word, WordPad, or
   TextEdit, converts it into a new unsaved note and leaves the original
-  unchanged.
+  unchanged, on iPhone, Android, and Windows from version 0.4.0. Windows, and
+  iPhone and Android from version 1.4.0, also keep PNG and JPEG pictures.
 - On iPhone and Android, Recent Documents on the home screen, and a Default
   Folder in Settings whose notes the home screen lists.
 - An Appearance setting of System, Light, or Dark, on Windows from version
@@ -58,6 +60,8 @@ full syntax.
 - In Dark mode, text in a hard-to-read color, such as black, shows in a
   readable color on screen. The file keeps the saved color. Works on Android,
   on Windows from version 0.3.0, and on iPhone from version 1.3.0.
+- The same toolbar on iPhone and Android from version 1.4.0, with Undo and
+  Redo, fonts, highlights, lists, tables, and pictures.
 - Familiar keyboard shortcuts on Windows.
 
 ## App Screenshot
