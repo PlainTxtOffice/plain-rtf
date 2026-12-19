@@ -1,4 +1,4 @@
-<!-- last_updated: 2026-12-16 -->
+<!-- last_updated: 2026-12-18 -->
 <!-- Authoring guidance: dev-docs/specs/README_SPEC.instructions.md -->
 <!-- rumdl-disable MD033 MD041 -->
 <p align="center">
@@ -15,7 +15,9 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Proprietary-blue" alt="License: Proprietary"></a>
   <a href="https://github.com/PlainTxtOffice/plain-rtf/releases/latest"><img src="https://img.shields.io/github/v/release/PlainTxtOffice/plain-rtf?label=release" alt="Latest release"></a>
-  <a href="#download"><img src="https://img.shields.io/badge/platform-Windows%20%7C%20iOS%20%7C%20Android-informational" alt="Platform: Windows, iOS and Android"></a>
+  <a href="#download"><img src="https://img.shields.io/badge/platform-Windows-005A9E" alt="Platform: Windows"></a>
+  <a href="https://apps.apple.com/app/id6843523102"><img src="https://img.shields.io/badge/platform-iOS-0066CC" alt="Platform: iOS"></a>
+  <a href="https://play.google.com/store/apps/details?id=com.plaintxtoffice.plainrtf"><img src="https://img.shields.io/badge/platform-Android-08783E" alt="Platform: Android"></a>
 </p>
 
 <p align="center">
