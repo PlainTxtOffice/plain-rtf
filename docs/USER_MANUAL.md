@@ -1,8 +1,8 @@
 ---
-last_updated: 2026-12-17
+last_updated: 2026-12-19
 version: 7.1.1
 product_versions:
-  windows: "0.4.0"
+  windows: "0.5.0"
   ios: "1.4.0"
   android: "1.4.0"
 generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
@@ -125,7 +125,6 @@ The window has these areas:
 | **Edit** menu | Undo, redo, cut, copy, paste, or select all. |
 | **Format** menu | Format selected text, change list markers, and insert tables or images. |
 | **Help** menu | Open **Keyboard Shortcuts**, **RTF Support**, **Send Feedback...**, or **About PlainRTF**. |
-| **Send Feedback** | Opens the feedback dialog in one click, from the menu bar. |
 | Status bar, left | Reports actions and hints, such as **Unsaved changes** or **Opened notes.rtf**. |
 | Status bar, right | Counts document characters; each embedded image counts as one. |
 <!-- Verified from: platform/windows/plain_rtf/gui/menus/file.py [build_file_menu]; platform/windows/plain_rtf/gui/menus/edit.py [EDIT_ITEMS, build_edit_menu]; platform/windows/plain_rtf/gui/menus/format.py [build_format_menu]; platform/windows/plain_rtf/gui/menus/help.py [build_help_menu]; platform/windows/plain_rtf/gui/menus/menu.py [build_menu_bar]; platform/windows/plain_rtf/gui/views/root_window.py [_update_title, _build_status_bar, _update_char_count] -->
@@ -293,6 +292,12 @@ the note goes on in the new file.
 
 ### Apply or remove inline formatting
 
+On Windows, right-click selected text or press **Shift+F10** to open the
+formatting menu. You can also cut, copy, paste, change paragraph alignment,
+or make a list. Right-click outside the selection to move the cursor there.
+With no selection, options that require selected text are dimmed.
+<!-- Verified from: platform/windows/plain_rtf/gui/menus/context.py [bind_context_menu] -->
+
 1. Select the text you want to change.
 1. Choose **Format > Bold**, **Italic**, **Underline**, or **Strikethrough**.
    The first three also have **Ctrl+B**, **Ctrl+I**, and **Ctrl+U** shortcuts.
@@ -400,7 +405,12 @@ a tab, keep their markers and still continue, end, and switch kind the same way.
 
 The command inserts a two-column, two-row text template. If the cursor is
 mid-line, the table starts on a new line. The cursor moves to the first header.
-This is tab-separated text, with no separate cell or table-properties dialog.
+
+On Windows, two or more consecutive rows with tabs appear in a grid.
+Columns grow to fit the widest cell. If a row wraps, its inside borders
+disappear so they don't cross the text. The grid is for display only.
+Your note still contains tabs and line breaks.
+<!-- Verified from: platform/windows/plain_rtf/gui/views/table_grid.py [TableGrid]; platform/windows/plain_rtf/gui/views/table_layout.py [table_blocks, column_stops] -->
 
 On iPhone from version 1.4.0, tap **Insert Table** on the toolbar, and
 **Insert Tab** to add a tab between columns, since the on-screen keyboard has
@@ -644,7 +654,6 @@ treated as a filename; use the **Help** menu for assistance.
 | **Help** | **RTF Support** | None assigned. | Describes the native format and features. |
 | **Help** | **Send Feedback...** | None assigned. | Opens the feedback dialog. |
 | **Help** | **About PlainRTF** | None assigned. | Shows the version and links to the app's pages. |
-| Menu bar | **Send Feedback** | None assigned. | Opens the feedback dialog in one click. |
 <!-- Verified from: platform/windows/plain_rtf/gui/menus/file.py [build_file_menu]; platform/windows/plain_rtf/gui/menus/edit.py [EDIT_ITEMS, build_edit_menu]; platform/windows/plain_rtf/gui/menus/format.py [build_format_menu]; platform/windows/plain_rtf/gui/menus/help.py [build_help_menu]; platform/windows/plain_rtf/gui/views/root_window.py [_bind_shortcuts] -->
 
 On Windows from version 0.4.0, you can also reach every menu from the
@@ -839,7 +848,7 @@ Send bug reports and feature requests to
 | --- | --- |
 | Android | **Send Feedback** on the home screen, in **Settings**, and in **About PlainRTF**. From version 1.4.0, the screen asks you to include what you did, what happened, and what you expected, and to remove anything private from an attached document. |
 | iPhone | **Send Feedback** on the home screen, in **Settings**, and in **About PlainRTF**, and from version 1.4.0 in the editor's **More** menu. |
-| Windows | **Send Feedback** in the menu bar, **Help > Send Feedback...**, or **Send Feedback...** in the **Settings** and **About PlainRTF** windows. Version 0.1.0 has no feedback command. |
+| Windows | **Help > Send Feedback...** or **Send Feedback...** in the **Settings** and **About PlainRTF** windows. Version 0.1.0 has no feedback command. |
 <!-- Verified from: platform/windows/pyproject.toml [project]; platform/windows/plain_rtf/gui/menus/help.py [build_help_menu]; platform/windows/plain_rtf/gui/settings_dialog.py [SettingsDialog]; platform/windows/plain_rtf/gui/about.py [AboutDialog]; platform/windows/plain_rtf/gui/feedback.py -->
 
 ### Send feedback on Windows
@@ -848,7 +857,7 @@ Version 0.2.0 adds a feedback dialog. In version 0.1.0, which has no feedback
 command, write to `feedback@plaintxtoffice.com` or use the
 [feedback form](https://plaintxtoffice.com/feedback/).
 
-1. Click **Send Feedback** in the menu bar.
+1. Choose **Help > Send Feedback...**.
 1. Click **Report a Bug** or **Request a Feature**. Your email app opens a
    message to `feedback@plaintxtoffice.com` with the app version, your
    Windows version and build, the processor architecture and the Tk version
